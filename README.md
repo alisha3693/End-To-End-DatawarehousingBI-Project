@@ -15,6 +15,8 @@ This project simulates a retail business with **100 stores, 1,000 customers, 100
 
 ## 🏗️ Architecture
 
+![Pipeline architecture](assets/architecture.png)
+
 ```
 ┌────────────────┐    ┌──────────────┐    ┌───────────────────┐    ┌──────────────────┐
 │ Python scripts │ →  │  CSV files   │ →  │ Snowflake stage   │ →  │ Star-schema DW   │ → SQL analytics
@@ -57,6 +59,8 @@ This project simulates a retail business with **100 stores, 1,000 customers, 100
 │   ├── querying data from stage layer/code3.sql
 │   └── Data analysis queries/code2.sql
 ├── ERdiagram.SnowflakeSchema/        # Star-schema ER diagram
+├── PowerBI_Report_Photos/            # Power BI report screenshots
+├── assets/                           # README images (architecture, charts)
 └── EndToEndDWBI project.pdf          # Project presentation
 ```
 
@@ -81,6 +85,20 @@ This project simulates a retail business with **100 stores, 1,000 customers, 100
 - **Top 3 brands** by last year's sales; **top 5 products** by quantity over 3 years
 - Customer counts per **loyalty tier**
 - **Revenue per store** (manager) for June 2024
+
+## 📈 Power BI Report
+
+An interactive **Orders Overview** report sits on top of the warehouse: KPI cards (≈5M order amount, 465K discounts, 10K orders, 100 customers, 550 avg. order value), a category treemap with field-parameter switching, an age-group funnel, a monthly trend, and brand/year slicers.
+
+| Page 1 – Orders Overview | Page 2 – Age & Monthly Trends |
+|---|---|
+| ![Page 1](PowerBI_Report_Photos/Page1.png) | ![Page 2](PowerBI_Report_Photos/Page2.png) |
+
+## 🔍 Data Insights
+
+Computed from the generated data (orders that join to a product, 2014 – Jul 2024; 2024 is a partial year):
+
+![Sales insights](assets/sales_insights.png)
 
 ## 🚀 Getting Started
 
